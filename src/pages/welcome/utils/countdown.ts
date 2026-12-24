@@ -13,7 +13,8 @@ export interface ArrivalSnapshot {
   trainTip: string;
 }
 
-export const ARRIVAL_TARGET_MS = new Date('2026-12-29T12:00:00+08:00').getTime();
+export const DEPARTURE_TIME_MS = new Date('2026-12-29T10:48:00+08:00').getTime();
+export const ARRIVAL_TARGET_MS = new Date('2026-12-29T12:06:00+08:00').getTime();
 export const ARRIVAL_DAY_START_MS = new Date('2026-12-29T00:00:00+08:00').getTime();
 export const JOURNEY_START_MS = new Date('2026-12-24T00:00:00+08:00').getTime();
 
@@ -42,13 +43,13 @@ function getEffectiveNowMs(realNowMs: number, stageOverride?: ArrivalStage): { n
   }
   if (stageOverride === 'today') {
     return {
-      nowMs: new Date('2026-12-29T09:18:24+08:00').getTime(),
+      nowMs: new Date('2026-12-29T11:24:30+08:00').getTime(),
       isPreview: true,
     };
   }
   if (stageOverride === 'arrived') {
     return {
-      nowMs: new Date('2026-12-29T12:08:30+08:00').getTime(),
+      nowMs: new Date('2026-12-29T12:14:30+08:00').getTime(),
       isPreview: true,
     };
   }
@@ -80,8 +81,8 @@ export function getArrivalSnapshot(realNowMs: number, stageOverride?: ArrivalSta
       isPreview,
       ...elapsed,
       progressPercent: 100,
-      headline: '终点站「我身边」已到达',
-      subline: '琪琪宝贝，欢迎回家 · 终于等到你',
+      headline: '终点站「北京丰台」已到达',
+      subline: 'T1556 顺利靠站 · 欢迎琪琪宝贝回家',
       trainTip: '一路辛苦啦，剩下的冬天都由我来暖着你。',
     };
   }
@@ -89,20 +90,25 @@ export function getArrivalSnapshot(realNowMs: number, stageOverride?: ArrivalSta
   const remaining = splitDuration(ARRIVAL_TARGET_MS - nowMs);
 
   if (nowMs >= ARRIVAL_DAY_START_MS) {
+    const hasDeparted = nowMs >= DEPARTURE_TIME_MS;
     return {
       stage: 'today',
       isPreview,
       ...remaining,
       progressPercent,
-      headline: '就是今天 · 归途专列行驶中',
-      subline: '上午的列车正在向我驶来，马上就能见到琪琪宝贝啦',
-      trainTip: '车厢里空调足但也别忘了披件外套，出站口的光亮着等你呢。',
+      headline: hasDeparted ? 'T1556 行驶中 · 奔赴北京丰台' : '就是今天 · T1556 即将启程',
+      subline: hasDeparted
+        ? '10:48 已发车 · 12:06 抵达北京丰台站'
+        : '今日 10:48 发车 · 12:06 抵达北京丰台站',
+      trainTip: hasDeparted
+        ? '窗外风景向后退，我正在北京丰台出站口等你啦！'
+        : '出门别忘了检查身份证和外套，车厢里暖和但也别着凉。',
     };
   }
 
-  let trainTip = '铁轨一米一米把你带回我身边，路上记得多喝温水、好好休息。';
+  let trainTip = '铁轨一米一米把你带到北京丰台，路上记得多喝温水、好好休息。';
   if (remaining.days <= 1) {
-    trainTip = '明天上午就能坐上回来的火车啦，今晚早点睡，明天见！';
+    trainTip = '明天 10:48 就能坐上 T1556 来北京丰台啦，今晚早点睡，明天见！';
   } else if (remaining.days === 2) {
     trainTip = '倒数两天多啦，行李慢慢收拾就好，别落下小东西。';
   }
@@ -112,8 +118,8 @@ export function getArrivalSnapshot(realNowMs: number, stageOverride?: ArrivalSta
     isPreview,
     ...remaining,
     progressPercent,
-    headline: '归途专列 · 距琪琪宝贝回来还有',
-    subline: '2026.12.29 上午启程 · 中午 12:00 温暖重逢基准',
+    headline: 'T1556 归途专列 · 距抵达北京丰台还有',
+    subline: '2026.12.29 10:48 发车 · 12:06 抵达北京丰台',
     trainTip,
   };
 }

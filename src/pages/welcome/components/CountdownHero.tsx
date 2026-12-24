@@ -38,7 +38,7 @@ export function CountdownHero({ snapshot }: CountdownHeroProps) {
 
         <div className="wc-route-row">
           <div className="wc-station">
-            <span className="wc-station-label">出发</span>
+            <span className="wc-station-label">{WELCOME_CONFIG.departureTimeLabel}</span>
             <strong>{WELCOME_CONFIG.originStation}</strong>
           </div>
           <div className="wc-route-arrow" aria-hidden="true">
@@ -47,7 +47,7 @@ export function CountdownHero({ snapshot }: CountdownHeroProps) {
             <span className="wc-route-line" />
           </div>
           <div className="wc-station wc-station-end">
-            <span className="wc-station-label">抵达基准</span>
+            <span className="wc-station-label">{WELCOME_CONFIG.arrivalTimeLabel}</span>
             <strong>{WELCOME_CONFIG.destinationStation}</strong>
           </div>
         </div>

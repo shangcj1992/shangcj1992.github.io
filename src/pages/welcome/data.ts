@@ -18,10 +18,12 @@ export interface PolaroidMemory {
 
 export const WELCOME_CONFIG = {
   recipientName: '琪琪宝贝',
-  trainCode: 'G1229 · 归途专列',
+  trainCode: 'T1556 · 归途专列',
   originStation: '思念那头',
-  destinationStation: '我身边',
-  arrivalDateLabel: '2026.12.29 · 12:00 NOON',
+  destinationStation: '北京丰台',
+  departureTimeLabel: '10:48 发车',
+  arrivalTimeLabel: '12:06 抵达',
+  arrivalDateLabel: '2026.12.29 · T1556 (10:48-12:06)',
   letterSalutation: '致我最想念的琪琪宝贝：',
   letterParagraphs: [
     '越靠近 29 号的列车时刻，时间好像就越忍不住加快脚步，又忍不住显得有一点点慢。',
@@ -32,7 +34,7 @@ export const WELCOME_CONFIG = {
   hugButtonLabel: '列车靠近中 · 先收下一个抱抱',
   arrivedButtonLabel: '琪琪宝贝到站啦 · 再抱一次',
   hugModalTitle: '抱抱发射成功 💖',
-  hugModalMessage: '不管列车离站台还有多少公里，这一秒先把全世界的暖气和温柔都先分你一半，路上平平安安，12 点不见不散！',
+  hugModalMessage: '不管列车离北京丰台站还有多少公里，这一秒先把全世界的暖气和温柔都先分你一半，路上平平安安，12:06 不见不散！',
 };
 
 export const WELCOME_MEMORIES: PolaroidMemory[] = [
