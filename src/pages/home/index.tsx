@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react';
-import { ArrowUpRight, Sparkles, TrainFront, Trees, UtensilsCrossed } from 'lucide-react';
+import { ArrowUpRight, Sparkles, Trees, UtensilsCrossed } from 'lucide-react';
 import { navigateTo } from '../../router/routes';
 import { DEFAULT_MEAL_LIST } from '../Eat/data';
-import { getArrivalSnapshot } from '../welcome/utils/countdown';
 import { StarlightCanvas } from './components/StarlightCanvas';
 import './home.css';
 
@@ -39,18 +38,7 @@ export function HomePage() {
     };
   }, []);
 
-  const arrivalSnapshot = useMemo(() => getArrivalSnapshot(nowMs), [nowMs]);
   const christmasBadge = useMemo(() => getChristmasBadgeText(nowMs), [nowMs]);
-
-  const welcomeBadge = useMemo(() => {
-    if (arrivalSnapshot.stage === 'arrived') {
-      return 'T1556 已抵达我的怀抱';
-    }
-    if (arrivalSnapshot.stage === 'today') {
-      return `今天 12:06 抵达 · 进度 ${arrivalSnapshot.progressPercent}%`;
-    }
-    return `T1556 倒数 ${arrivalSnapshot.days}天 ${String(arrivalSnapshot.hours).padStart(2, '0')}时 · ${arrivalSnapshot.progressPercent}%`;
-  }, [arrivalSnapshot]);
 
   const handleCardMouseMove = (e: MouseEvent<HTMLButtonElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -74,20 +62,8 @@ export function HomePage() {
       icon: <Trees size={24} />,
     },
     {
-      id: 'welcome',
-      index: '02',
-      name: 'Welcome',
-      subtitle: 'T1556 归途专列 · 倒计时 H5',
-      description: '12.29 10:48 发车、12:06 抵达我的怀抱。内含动态铁轨车票、7 张拍立得定格与接风长信。',
-      route: '/welcome',
-      themeClass: 'card-welcome',
-      badge: welcomeBadge,
-      tags: ['T1556 专列', '拍立得流', '接风信笺'],
-      icon: <TrainFront size={24} />,
-    },
-    {
       id: 'eat',
-      index: '03',
+      index: '02',
       name: 'Eat',
       subtitle: '今天吃什么 · 美食盲盒机',
       description: `告别选择困难症！支持弹幕飘字随机抽选与自定义私房菜单。当前灵感：${DEFAULT_MEAL_LIST[mealIndex]}`,
@@ -119,7 +95,7 @@ export function HomePage() {
 
           <h1 className="home-title">星光礼物盒</h1>
           <p className="home-subtitle">
-            把星辰浪漫、归途期盼与人间烟火，收藏在同一片夜空下
+            把星辰浪漫与人间烟火，收藏在同一片夜空下
           </p>
         </header>
 

@@ -104,21 +104,6 @@ function NotFoundView({ currentPath }: { currentPath: string }) {
           </button>
           <button
             type="button"
-            onClick={() => navigateTo('/welcome')}
-            style={{
-              padding: '9px 14px',
-              borderRadius: '999px',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              background: 'rgba(255, 255, 255, 0.08)',
-              color: '#f8fafc',
-              fontSize: '13px',
-              cursor: 'pointer',
-            }}
-          >
-            Welcome
-          </button>
-          <button
-            type="button"
             onClick={() => navigateTo('/eat')}
             style={{
               padding: '9px 14px',
