@@ -1,0 +1,246 @@
+body.route-eat {
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.eat-page {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #f7f4ee;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.eat-home-back {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(51, 51, 51, 0.14);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  color: #333;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.eat-home-back:hover {
+  background: rgba(255, 255, 255, 0.94);
+  transform: translateY(-1px);
+}
+
+.eat-logo {
+  position: absolute;
+  top: clamp(46px, 8dvh, 72px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(270px, 72vw);
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.eat-balls-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.eat-ball {
+  position: absolute;
+  font-weight: 500;
+  color: #666;
+  white-space: nowrap;
+  animation: eatBallFade 3000ms forwards;
+}
+
+@keyframes eatBallFade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.eat-content {
+  position: relative;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: 20px;
+}
+
+.eat-meal-name {
+  font-size: clamp(32px, 8vw, 42px);
+  color: #ff9732;
+  font-weight: 800;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.85);
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.eat-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.16s ease, filter 0.2s ease, opacity 0.2s ease;
+}
+
+.eat-btn:active {
+  transform: scale(0.97);
+}
+
+.eat-btn-round {
+  width: 200px;
+  height: 50px;
+  margin-top: 20px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 500;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.eat-btn-round:hover {
+  filter: brightness(1.05);
+}
+
+.eat-btn-success {
+  background: #07c160;
+}
+
+.eat-btn-danger {
+  background: #ee0a24;
+}
+
+.eat-btn-primary {
+  background: #1989fa;
+}
+
+.eat-btn-ghost {
+  background: #f2f3f5;
+  color: #323233;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+/* 自定义菜单弹窗 */
+.eat-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(4px);
+}
+
+.eat-modal-card {
+  position: relative;
+  width: min(420px, 90vw);
+  padding: 22px 20px 18px;
+  border-radius: 16px;
+  background: #fff;
+  color: #333;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.eat-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #f4f5f7;
+  color: #666;
+  cursor: pointer;
+}
+
+.eat-modal-card h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.eat-modal-tip {
+  margin: 10px 0 12px;
+  text-align: center;
+  font-size: 15px;
+  color: #666;
+}
+
+.eat-textarea-wrap {
+  height: 260px;
+  padding: 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.eat-textarea-wrap textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #222;
+  font-family: inherit;
+}
+
+.eat-modal-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #ee0a24;
+  text-align: center;
+}
+
+.eat-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.eat-modal-actions .eat-btn-primary {
+  flex: 1;
+  height: 42px;
+  border-radius: 999px;
+  font-size: 16px;
+  color: #fff;
+}

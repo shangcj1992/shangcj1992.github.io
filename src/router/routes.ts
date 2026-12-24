@@ -12,9 +12,14 @@ export const APP_NAVIGATE_EVENT = 'app:navigate';
 
 export const ROUTES: RouteConfig[] = [
   {
-    key: 'christmas',
+    key: 'home',
     path: '/',
-    aliases: ['/christmas'],
+    title: '星光礼物盒 · Starlight Moments',
+    component: lazy(() => import('../pages/home')),
+  },
+  {
+    key: 'christmas',
+    path: '/christmas',
     title: '星辰圣诞夜 · 3D 粒子奇境 | Starlight Christmas',
     component: lazy(() => import('../pages/christmas')),
   },
@@ -23,6 +28,12 @@ export const ROUTES: RouteConfig[] = [
     path: '/welcome',
     title: '归途专列 · 等琪琪宝贝回家',
     component: lazy(() => import('../pages/welcome')),
+  },
+  {
+    key: 'eat',
+    path: '/eat',
+    title: '今天吃什么 · 美食盲盒',
+    component: lazy(() => import('../pages/Eat')),
   },
 ];
 

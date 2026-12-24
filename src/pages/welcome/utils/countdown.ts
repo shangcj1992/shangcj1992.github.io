@@ -81,7 +81,7 @@ export function getArrivalSnapshot(realNowMs: number, stageOverride?: ArrivalSta
       isPreview,
       ...elapsed,
       progressPercent: 100,
-      headline: '终点站「北京丰台」已到达',
+      headline: '终点站「我的怀抱」已到达',
       subline: 'T1556 顺利靠站 · 欢迎琪琪宝贝回家',
       trainTip: '一路辛苦啦，剩下的冬天都由我来暖着你。',
     };
@@ -96,19 +96,19 @@ export function getArrivalSnapshot(realNowMs: number, stageOverride?: ArrivalSta
       isPreview,
       ...remaining,
       progressPercent,
-      headline: hasDeparted ? 'T1556 行驶中 · 奔赴北京丰台' : '就是今天 · T1556 即将启程',
+      headline: hasDeparted ? 'T1556 行驶中 · 奔赴我的怀抱' : '就是今天 · T1556 即将启程',
       subline: hasDeparted
-        ? '10:48 已发车 · 12:06 抵达北京丰台站'
-        : '今日 10:48 发车 · 12:06 抵达北京丰台站',
+        ? '10:48 已发车 · 12:06 抵达我的怀抱'
+        : '今日 10:48 发车 · 12:06 抵达我的怀抱',
       trainTip: hasDeparted
-        ? '窗外风景向后退，我正在北京丰台出站口等你啦！'
+        ? '窗外风景向后退，我正在张开双臂等你扑进我的怀抱啦！'
         : '出门别忘了检查身份证和外套，车厢里暖和但也别着凉。',
     };
   }
 
-  let trainTip = '铁轨一米一米把你带到北京丰台，路上记得多喝温水、好好休息。';
+  let trainTip = '铁轨一米一米把你带进我的怀抱，路上记得多喝温水、好好休息。';
   if (remaining.days <= 1) {
-    trainTip = '明天 10:48 就能坐上 T1556 来北京丰台啦，今晚早点睡，明天见！';
+    trainTip = '明天 10:48 就能坐上 T1556 奔向我的怀抱啦，今晚早点睡，明天见！';
   } else if (remaining.days === 2) {
     trainTip = '倒数两天多啦，行李慢慢收拾就好，别落下小东西。';
   }
@@ -118,8 +118,8 @@ export function getArrivalSnapshot(realNowMs: number, stageOverride?: ArrivalSta
     isPreview,
     ...remaining,
     progressPercent,
-    headline: 'T1556 归途专列 · 距抵达北京丰台还有',
-    subline: '2026.12.29 10:48 发车 · 12:06 抵达北京丰台',
+    headline: 'T1556 归途专列 · 距抵达我的怀抱还有',
+    subline: '2026.12.29 10:48 发车 · 12:06 抵达我的怀抱',
     trainTip,
   };
 }

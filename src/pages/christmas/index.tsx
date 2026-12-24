@@ -4,6 +4,7 @@ import {
   Compass,
   Globe,
   HelpCircle,
+  Home,
   Images,
   Music,
   Palette,
@@ -12,6 +13,7 @@ import {
   VolumeX,
   Wand2,
 } from 'lucide-react';
+import { navigateTo } from '../../router/routes';
 import { GiftModal, GuideModal, MemoryModal, WishModal } from './components/Modals';
 import { ChristmasScene } from './scene/ChristmasScene';
 import {
@@ -168,6 +170,15 @@ export function ChristmasPage() {
           <button className="status-pill glass-pill" onClick={toggleBloom} title={isBloomed ? t.gatherBtn : t.bloomBtn}>
             <span className={`status-dot ${isBloomed ? 'bloom' : 'quiet'}`} />
             <span>{isBloomed ? t.statusBloom : t.statusQuiet}</span>
+          </button>
+
+          <button
+            className="lang-btn glass-pill"
+            onClick={() => navigateTo('/')}
+            aria-label={lang === 'zh' ? '返回导航首页' : 'Back to Home'}
+          >
+            <Home size={14} />
+            <span>{lang === 'zh' ? '首页' : 'Home'}</span>
           </button>
 
           <button

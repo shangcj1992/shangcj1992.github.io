@@ -45,6 +45,13 @@ body.route-welcome {
   pointer-events: auto;
 }
 
+.wc-topbar-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wc-home-btn,
 .wc-brand-pill,
 .wc-music-btn {
   display: inline-flex;
@@ -60,6 +67,17 @@ body.route-welcome {
   font-size: 12px;
   letter-spacing: 0.04em;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.wc-home-btn {
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.wc-home-btn:hover {
+  border-color: rgba(246, 211, 139, 0.5);
+  background: rgba(38, 23, 46, 0.8);
 }
 
 .wc-brand-dot {

@@ -70,27 +70,12 @@ function NotFoundView({ currentPath }: { currentPath: string }) {
         <p style={{ margin: '0 0 22px', fontSize: '13px', color: 'rgba(248, 250, 252, 0.68)' }}>
           当前路径：{currentPath}
         </p>
-        <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
+        <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', flexWrap: 'wrap' }}>
           <button
             type="button"
-            onClick={() => navigateTo('/christmas')}
+            onClick={() => navigateTo('/')}
             style={{
-              padding: '10px 16px',
-              borderRadius: '999px',
-              border: '1px solid rgba(255, 255, 255, 0.2)',
-              background: 'rgba(255, 255, 255, 0.08)',
-              color: '#f8fafc',
-              fontSize: '13px',
-              cursor: 'pointer',
-            }}
-          >
-            3D 圣诞夜
-          </button>
-          <button
-            type="button"
-            onClick={() => navigateTo('/welcome')}
-            style={{
-              padding: '10px 16px',
+              padding: '9px 15px',
               borderRadius: '999px',
               border: 'none',
               background: 'linear-gradient(135deg, #f6d38b, #e8a87c)',
@@ -100,7 +85,52 @@ function NotFoundView({ currentPath }: { currentPath: string }) {
               cursor: 'pointer',
             }}
           >
-            归途倒计时
+            导航首页
+          </button>
+          <button
+            type="button"
+            onClick={() => navigateTo('/christmas')}
+            style={{
+              padding: '9px 14px',
+              borderRadius: '999px',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              background: 'rgba(255, 255, 255, 0.08)',
+              color: '#f8fafc',
+              fontSize: '13px',
+              cursor: 'pointer',
+            }}
+          >
+            Christmas
+          </button>
+          <button
+            type="button"
+            onClick={() => navigateTo('/welcome')}
+            style={{
+              padding: '9px 14px',
+              borderRadius: '999px',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              background: 'rgba(255, 255, 255, 0.08)',
+              color: '#f8fafc',
+              fontSize: '13px',
+              cursor: 'pointer',
+            }}
+          >
+            Welcome
+          </button>
+          <button
+            type="button"
+            onClick={() => navigateTo('/eat')}
+            style={{
+              padding: '9px 14px',
+              borderRadius: '999px',
+              border: '1px solid rgba(255, 255, 255, 0.2)',
+              background: 'rgba(255, 255, 255, 0.08)',
+              color: '#f8fafc',
+              fontSize: '13px',
+              cursor: 'pointer',
+            }}
+          >
+            Eat
           </button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Music, VolumeX } from 'lucide-react';
+import { ArrowLeft, Music, VolumeX } from 'lucide-react';
+import { navigateTo } from '../../router/routes';
 import { AmbientBackdrop } from './components/AmbientBackdrop';
 import { CountdownHero } from './components/CountdownHero';
 import { LoveLetterCard } from './components/LoveLetterCard';
@@ -66,9 +67,21 @@ export function WelcomePage() {
       <AmbientBackdrop burstTrigger={burstTrigger} />
 
       <header className="wc-topbar">
-        <div className="wc-brand-pill">
-          <span className="wc-brand-dot" />
-          <span>{WELCOME_CONFIG.trainCode}</span>
+        <div className="wc-topbar-left">
+          <button
+            type="button"
+            className="wc-home-btn"
+            onClick={() => navigateTo('/')}
+            aria-label="返回导航首页"
+          >
+            <ArrowLeft size={14} />
+            <span>首页</span>
+          </button>
+
+          <div className="wc-brand-pill">
+            <span className="wc-brand-dot" />
+            <span>{WELCOME_CONFIG.trainCode}</span>
+          </div>
         </div>
 
         <button

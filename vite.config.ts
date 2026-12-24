@@ -17,6 +17,10 @@ const STATIC_ROUTE_ENTRIES: StaticRouteEntry[] = [
     dir: 'welcome',
     title: '归途专列 · 等琪琪宝贝回家',
   },
+  {
+    dir: 'eat',
+    title: '今天吃什么 · 美食盲盒',
+  },
 ];
 
 /**

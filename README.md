@@ -8,14 +8,16 @@
 
 | 路由地址 | 页面名称 | 核心特性 |
 | :--- | :--- | :--- |
-| `/`、`/christmas` | **星辰圣诞夜 · 3D 粒子奇境** | Three.js 粒子圣诞树、螺旋灯带与彩球、粒子绽放/聚拢切换、3 套极光主题（翡翠极光 / 星云紫夜 / 暖冬金红）、中英双语切换、悬浮回忆相框（支持上传本地照片替换）、4 种礼物盒惊喜、许愿流星弹幕、Web Audio 八音盒音效 |
-| `/welcome` | **归途专列 · 倒计时 H5** | 以 T1556 次列车（`2026-12-29 10:48` 发车、`12:06` 抵达北京丰台，UTC+8）为基准的归途车票卡与铁轨动态进度条、三阶段倒计时状态机、7 张拍立得相片流（滚动渐入、`localStorage` 点赞收藏、全屏灯箱轮播）、可拆封火漆信笺、抱抱粒子爆发彩蛋、Web Audio 柔音轻音乐 |
+| `/` | **星光礼物盒 · 导航首页** | 动态 Canvas 星空粒子连线、极光流光氛围、三大项目玻璃拟态实时卡片（同步展示圣诞倒数、`T1556` 归途进度及随机菜名灵感） |
+| `/christmas` | **星辰圣诞夜 · 3D 粒子奇境** | Three.js 粒子圣诞树、螺旋灯带与彩球、粒子绽放/聚拢切换、3 套极光主题（翡翠极光 / 星云紫夜 / 暖冬金红）、中英双语切换、悬浮回忆相框（支持上传本地照片替换）、4 种礼物盒惊喜、许愿流星弹幕、Web Audio 八音盒音效 |
+| `/welcome` | **归途专列 · 倒计时 H5** | 以 T1556 次列车（`2026-12-29 10:48` 发车、`12:06` 抵达我的怀抱，UTC+8）为基准的归途车票卡与铁轨动态进度条、三阶段倒计时状态机、7 张拍立得相片流（滚动渐入、`localStorage` 点赞收藏、全屏灯箱轮播）、可拆封火漆信笺、抱抱粒子爆发彩蛋、Web Audio 柔音轻音乐 |
+| `/eat` | **今天吃什么 · 美食盲盒** | 迁移自 `whatEat` 项目，保留背景与 Logo 素材、支持 57 道默认菜品弹幕飘字随机抽选、`localStorage` 持久化自定义菜单（空格分隔）及恢复默认 |
 
-*(支持大小写自动纠偏，例如访问 `/Welcome` 会自动跳转至 `/welcome`；历史 `#/welcome` 链接亦兼容自动替换为无 `#` 路径。)*
+*(支持大小写自动纠偏，例如访问 `/Welcome`、`/Eat` 会自动跳转至 `/welcome`、`/eat`；历史 `#/welcome` 链接亦兼容自动替换为无 `#` 路径。)*
 
 ### 欢迎页状态预览参数
 
-`/welcome` 默认按系统当前时间与 `2026-12-29 12:06:00 (UTC+8)`（T1556 抵达北京丰台时刻）实时计算，也可通过 URL 参数直接预览三种阶段样式：
+`/welcome` 默认按系统当前时间与 `2026-12-29 12:06:00 (UTC+8)`（T1556 抵达时刻）实时计算，也可通过 URL 参数直接预览三种阶段样式：
 
 - `/welcome?stage=countdown`：正常倒数阶段
 - `/welcome?stage=today`：抵达当日阶段（`2026-12-29 00:00 ~ 12:06`，含 `10:48` 发车前后动态文案）
@@ -26,7 +28,7 @@
 ## 技术栈
 
 - **前端框架**：React 19.3 + TypeScript ~7.0
-- **构建工具**：Vite 8.4（`base: '/'`，构建阶段自动生成 `/christmas`、`/welcome` 目录静态入口以直出 HTTP 200）
+- **构建工具**：Vite 8.4（`base: '/'`，构建阶段自动生成 `/christmas`、`/welcome`、`/eat` 目录静态入口以直出 HTTP 200）
 - **3D 渲染**：Three.js 0.187（独立懒加载分包，访问 `/welcome` 时首屏不加载 3D 资源）
 - **图标与音频**：Lucide React 1.94 + 原生 Web Audio API（无外部音频依赖）
 - **代码检查**：Oxlint 1.97（规则配置见 [`.oxlintrc.json`](./.oxlintrc.json)）
@@ -55,7 +57,11 @@
 │   │   ├── routes.ts             # 路由注册表（路径、别名、页面标题与 React.lazy 懒加载）
 │   │   └── AppRouter.tsx         # History 路径解析、body 路由类名隔离、加载态与 404 兜底页
 │   └── pages/
-│       ├── christmas/            # 3D 圣诞夜页面模块
+│       ├── home/                 # 绚丽导航首页（/）
+│       │   ├── index.tsx
+│       │   ├── home.css
+│       │   └── components/StarlightCanvas.tsx
+│       ├── christmas/            # 3D 圣诞夜页面模块（/christmas）
 │       │   ├── index.tsx
 │       │   ├── christmas.css
 │       │   ├── components/Modals.tsx
@@ -79,6 +85,14 @@
 │           └── utils/
 │               ├── countdown.ts
 │               └── warmSynth.ts
+│       └── Eat/                  # 今天吃什么美食盲盒模块（/eat）
+│           ├── index.tsx
+│           ├── eat.css
+│           ├── data.ts           # 默认菜单与 localStorage 持久化
+│           ├── assets/           # 背景图与 Logo（bg.jpg、logo.png）
+│           └── components/
+│               ├── FloatingBall.tsx
+│               └── MenuModal.tsx
 ├── index.html                    # 单页入口 HTML
 ├── package.json                  # 依赖与脚本配置
 ├── tsconfig.json                 # TypeScript 根配置

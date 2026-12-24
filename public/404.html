@@ -13,6 +13,7 @@
         var known = {
           '/christmas': '/christmas',
           '/welcome': '/welcome',
+          '/eat': '/eat',
         };
 
         if (hash.indexOf('#/') === 0) {
@@ -79,7 +80,8 @@
       }
       .actions {
         display: flex;
-        gap: 10px;
+        flex-wrap: wrap;
+        gap: 8px;
         justify-content: center;
       }
       a {
@@ -106,8 +108,10 @@
       <h1>还没有这个页面哦</h1>
       <p id="path-hint"></p>
       <div class="actions">
-        <a class="btn-secondary" href="/christmas">3D 圣诞夜</a>
-        <a class="btn-primary" href="/welcome">归途倒计时</a>
+        <a class="btn-primary" href="/">导航首页</a>
+        <a class="btn-secondary" href="/christmas">Christmas</a>
+        <a class="btn-secondary" href="/welcome">Welcome</a>
+        <a class="btn-secondary" href="/eat">Eat</a>
       </div>
     </main>
     <script>

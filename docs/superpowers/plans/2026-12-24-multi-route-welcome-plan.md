@@ -1,6 +1,6 @@
 # 多路由拆分与「琪琪宝贝归途倒计时」H5 实施记录
 
-**目标：** 将原 3D 圣诞树抽离为独立页面模块 `src/pages/christmas/`，搭建可扩展的零依赖路由底座，并新增接入 7 张实拍照片的「琪琪宝贝 T1556 归途专列（2026-12-29 10:48 发车 → 12:06 抵达北京丰台）倒计时」浪漫 H5 页面 `src/pages/welcome/`。
+**目标：** 将原 3D 圣诞树抽离为独立页面模块 `src/pages/christmas/`，搭建可扩展的零依赖路由底座，新增接入 7 张实拍照片的「琪琪宝贝 T1556 归途专列（2026-12-29 10:48 发车 → 12:06 抵达我的怀抱）倒计时」浪漫 H5 页面 `src/pages/welcome/`，迁入 `whatEat` 美食盲盒至 `src/pages/Eat/`，并以绚丽星空导航首页作为 `/` 入口。
 
 **架构方案：** 基于 `window.location.pathname` + `React.lazy` 懒加载分包与构建期多目录静态入口生成，各页面彻底隔离自身样式、组件与静态资源；通过路由表统一管理路径、页面标题与 `body` 视口类名，使 3D 重交互页面与竖向可滚动 H5 页面互不干扰，同时保持干净无 `#` 的访问地址。
 
@@ -13,9 +13,9 @@
 ## 全局约束
 
 - 严格遵守 `tsconfig.app.json`（禁止 `enum`、禁止未使用变量、类型导入使用 `import type`）与 `.oxlintrc.json`。
-- 兼容 GitHub Pages `base: '/'` 静态构建，主访问路径为干净的 `/`、`/christmas`、`/welcome`（通过构建生成独立目录入口，并兼容历史 `#/...` 与大小写容错跳转），所有本地照片通过 ES `import` 引入。
+- 兼容 GitHub Pages `base: '/'` 静态构建，主访问路径为干净的 `/`、`/christmas`、`/welcome`、`/eat`（通过构建生成独立目录入口，并兼容历史 `#/...` 与大小写容错跳转），所有本地照片通过 ES `import` 引入。
 - 3D 圣诞树页面保持功能、视觉与响应式布局零回归，离开路由时完整执行 `dispose()` 并停止音乐。
-- 欢迎页锁定北京时间 `2026-12-29T10:48:00+08:00` 发车及 `2026-12-29T12:06:00+08:00` 抵达北京丰台基准时间，支持 `stage=countdown|today|arrived` 查询参数用于状态预览。
+- 欢迎页锁定北京时间 `2026-12-29T10:48:00+08:00` 发车及 `2026-12-29T12:06:00+08:00` 抵达我的怀抱基准时间，支持 `stage=countdown|today|arrived` 查询参数用于状态预览。
 
 ## 重点审查项
 
@@ -95,3 +95,14 @@
 
 - [x] **步骤 1：** 运行 `npm run lint`（`oxlint`）与 `npm run build`（`tsc -b && vite build`），确认零报错、零警告且 Three.js 独立分包
 - [x] **步骤 2：** 迁移至正式站点仓库 `shangcj1992.github.io` 并完成全中文文档同步
+
+### 任务 6：迁入 `Eat` 模块并打造绚丽导航首页
+
+**涉及文件：**
+- 创建：`src/pages/Eat/`（`index.tsx`、`eat.css`、`data.ts`、`assets/bg.jpg`、`assets/logo.png`、`components/FloatingBall.tsx`、`components/MenuModal.tsx`）
+- 创建：`src/pages/home/`（`index.tsx`、`home.css`、`components/StarlightCanvas.tsx`）
+- 修改：`src/router/routes.ts`、`src/router/AppRouter.tsx`、`vite.config.ts`、`public/404.html`、`src/pages/christmas/index.tsx`、`src/pages/welcome/index.tsx`
+
+- [x] **步骤 1：** 将 `whatEat` 项目素材与功能迁入 `src/pages/Eat/`，补充 `localStorage` 持久化与定时器卸载清理
+- [x] **步骤 2：** 开发绚丽星空导航首页 `src/pages/home/`，动态集成 `Christmas`、 `Welcome`、`Eat` 三张主题卡片及实时徽章
+- [x] **步骤 3：** 将 `/` 设为导航首页、`/christmas`、`/welcome`、`/eat` 设为三大子路由并全仓验证构建与浏览器实测
