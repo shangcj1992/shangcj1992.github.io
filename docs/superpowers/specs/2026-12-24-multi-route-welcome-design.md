@@ -5,14 +5,14 @@
 原项目为单页 Vite + React 19 + TypeScript 应用，源码直接平铺在 `src/` 下用于渲染 3D 圣诞树。为便于后续持续扩展多个独立 H5 页面且互不污染样式与首屏体积，本次改造达成以下两个目标：
 
 1. **多页面路由重构**：将原有 3D 圣诞树完整迁移至独立模块目录 `src/pages/christmas/`，搭建按页面隔离的 `src/pages/` 路由架构。
-2. **新增迎接归来倒计时 H5 页面**：以 **2026-12-29 12:00（北京时间 UTC+8）** 为基准时间，面向移动端微信打开场景，打造兼具仪式感与叙事感的多图回忆迎接页面（路由 `#/welcome`）。
+2. **新增迎接归来倒计时 H5 页面**：以 **2026-12-29 12:00（北京时间 UTC+8）** 为基准时间，面向移动端微信打开场景，打造兼具仪式感与叙事感的多图回忆迎接页面（路由 `/welcome`）。
 
 ---
 
 ## 2. 约束与非目标
 
 ### 硬性约束
-- **GitHub Pages 静态托管**：构建通过 `.github/workflows/deploy.yml` 发布 `./dist`，且 `vite.config.ts` 配置了 `base: './'`。为保证直接刷新子路径或微信内转发打开不出现 404，统一采用 **Hash 路由**（如 `#/welcome`）。
+- **GitHub Pages 静态托管与干净路径**：构建通过 `.github/workflows/deploy.yml` 发布 `./dist`，`vite.config.ts` 配置 `base: '/'` 并在打包结束时为各路由生成独立目录入口（`dist/christmas/index.html`、`dist/welcome/index.html`），配合 `public/404.html` 实现大小写容错与异常路径中文兜底，保证直接刷新 `/welcome`、`/christmas` 返回 HTTP 200 且微信分享卡片直接读取到独立标题。
 - **严格类型与校验规范**：必须通过 `tsc -b`（`tsconfig.app.json` 启用了 `verbatimModuleSyntax`、`erasableSyntaxOnly`、`noUnusedLocals`、`noUnusedParameters`）、`npm run lint`（`oxlint`）与 `npm run build`。
 - **老页面零回归**：3D 圣诞树迁移后，既有交互、音效、多语言切换与横竖屏适配保持完整一致。
 
@@ -26,8 +26,8 @@
 ## 3. 多路由目录架构设计
 
 ### 3.1 技术选型
-- **零依赖轻量 Hash 路由器**：不引入 `react-router-dom`，自建基于 `window.location.hash`、`hashchange` 监听与 `React.lazy` / `Suspense` 的轻量路由器。
-- **按页面懒加载分包**：`three` 及 3D 场景逻辑仅在访问圣诞夜路由时加载；打开 `#/welcome` 等轻量化 H5 页面时首屏零 Three.js 体积。
+- **零依赖轻量 History 路由器**：不引入 `react-router-dom`，自建基于 `window.location.pathname`、`history.pushState`、`popstate` 监听与 `React.lazy` / `Suspense` 的轻量路由器，并向后兼容老 `#/...` 链接自动洗去 `#`。
+- **按页面懒加载分包**：`three` 及 3D 场景逻辑仅在访问圣诞夜路由时加载；打开 `/welcome` 等轻量化 H5 页面时首屏零 Three.js 体积。
 - **样式作用域彻底隔离**：
   - `src/index.css` 仅保留 `box-sizing`、字体基线与基础 reset，移除全局写死的 `overflow: hidden` 等限制。
   - 原圣诞树样式迁入 `src/pages/christmas/christmas.css`，在 `body.route-christmas` 作用域下锁定视口并隐藏滚动条。
@@ -38,11 +38,11 @@
 ```text
 src/
 ├── main.tsx                     # 应用入口，挂载 App
-├── App.tsx                      # 根组件：渲染 HashRouter
+├── App.tsx                      # 根组件：渲染 AppRouter
 ├── index.css                    # 极简全局样式 reset
 ├── router/
 │   ├── routes.ts                # 统一路由注册表（key / path / aliases / title / lazy component）
-│   └── HashRouter.tsx           # Hash 解析、标题同步、body 类名切换、加载态与 404 兜底
+│   └── AppRouter.tsx            # History 路径解析、标题同步、body 类名切换、加载态与 404 兜底
 └── pages/
     ├── christmas/               # 独立页面 1：3D 圣诞夜
     │   ├── index.tsx            # 页面主组件
@@ -75,14 +75,14 @@ src/
 > 后续新增任意 H5 页面，只需在 `src/pages/<name>/` 新建独立目录，并在 `src/router/routes.ts` 追加一条路由配置即可。
 
 ### 3.3 路由规则与页面生命周期
-- **默认根路由**：`""` / `"/"` / `"#/christmas"` 渲染 `pages/christmas`。
-- **迎接页路由**：`"#/welcome"` 渲染 `pages/welcome`。
-- **动态标题与类名同步**：切换路由时由 `HashRouter` 自动更新 `document.title`，并在 `body` 上切换 `route-<key>` 类名以隔离视口滚动规则；`index.html` 使用中性合集标题「星光礼物盒 · Starlight Moments」。
+- **默认根路由**：`"/"` 与 `"/christmas"` 渲染 `pages/christmas`。
+- **迎接页路由**：`"/welcome"` 渲染 `pages/welcome`。
+- **动态标题与类名同步**：切换路由时由 `AppRouter` 自动更新 `document.title`，并在 `body` 上切换 `route-<key>` 类名以隔离视口滚动规则；构建产物中 `/christmas` 与 `/welcome` 目录入口亦各自预设了专属 `<title>`。
 - **页面资源释放**：离开页面卸载组件时，圣诞夜页面自动调用 `scene.dispose()` 并停止八音盒音乐，迎接页自动清理定时器并停止轻音乐。
 
 ---
 
-## 4. 「迎接归来」H5 页面设计（`#/welcome`）
+## 4. 「迎接归来」H5 页面设计（`/welcome`）
 
 ### 4.1 视觉基调
 - **冬日暖暮胶片感**：深天鹅绒暮色背景（暖紫暗夜 `#130d1a` 过渡至暖棕 `#231726`）搭配细腻飘落的暖金星尘，衬托米白纸质拍立得框与奶油金点缀（`#f6d38b` / `#fff8ee`）。
@@ -101,4 +101,4 @@ src/
   1. **倒数期**（`now < 2026-12-29 00:00:00+08:00`）：显示 `天 / 时 / 分 / 秒` 倒计时与实时列车进度百分比。
   2. **当天上午期**（`2026-12-29 00:00:00+08:00 <= now < 2026-12-29 12:00:00+08:00`）：进入“就是今天”高光提示样式与返程当日提醒文案。
   3. **已抵达期**（`now >= 2026-12-29 12:00:00+08:00`）：切换为「终点站『我身边』已到达」徽章与重逢正计时，并在初次进入该状态时自动触发一次暖金粒子爆发。
-- **预览调试参数**：支持 `#/welcome?stage=countdown`、`#/welcome?stage=today`、`#/welcome?stage=arrived` 直接模拟不同时间状态，未带参数时默认使用真实系统时钟。
+- **预览调试参数**：支持 `/welcome?stage=countdown`、`/welcome?stage=today`、`/welcome?stage=arrived` 直接模拟不同时间状态，未带参数时默认使用真实系统时钟。

@@ -1,7 +1,7 @@
-import { HashRouter } from './router/HashRouter';
+import { AppRouter } from './router/AppRouter';
 
 export function App() {
-  return <HashRouter />;
+  return <AppRouter />;
 }
 
 export default App;

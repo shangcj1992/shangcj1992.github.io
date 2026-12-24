@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>页面未找到 · Starlight Moments</title>
+    <script>
+      (function () {
+        var loc = window.location;
+        var rawPath = loc.pathname || '/';
+        var hash = loc.hash || '';
+        var lowerPath = rawPath.replace(/\/+$/, '').toLowerCase() || '/';
+        var known = {
+          '/christmas': '/christmas',
+          '/welcome': '/welcome',
+        };
+
+        if (hash.indexOf('#/') === 0) {
+          var withoutSharp = hash.slice(1);
+          var qIdx = withoutSharp.indexOf('?');
+          var hp = (qIdx >= 0 ? withoutSharp.slice(0, qIdx) : withoutSharp)
+            .replace(/\/+$/, '')
+            .toLowerCase() || '/';
+          var hq = qIdx >= 0 ? withoutSharp.slice(qIdx) : '';
+          if (hp === '/') {
+            loc.replace('/' + (hq || loc.search));
+            return;
+          }
+          if (known[hp]) {
+            loc.replace(known[hp] + (hq || loc.search));
+            return;
+          }
+        }
+
+        if (known[lowerPath] && rawPath !== known[lowerPath] && rawPath !== known[lowerPath] + '/') {
+          loc.replace(known[lowerPath] + loc.search + hash);
+        }
+      })();
+    </script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: radial-gradient(circle at top, #1f162b 0%, #0d0b14 70%);
+        color: #f8fafc;
+        font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 380px;
+        padding: 28px 24px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        text-align: center;
+        backdrop-filter: blur(14px);
+      }
+      .icon {
+        font-size: 32px;
+        margin-bottom: 10px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+      p {
+        margin: 0 0 22px;
+        font-size: 13px;
+        color: rgba(248, 250, 252, 0.68);
+        word-break: break-all;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+      }
+      a {
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-size: 13px;
+        text-decoration: none;
+      }
+      .btn-secondary {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        color: #f8fafc;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #f6d38b, #e8a87c);
+        color: #1e131d;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="icon">✨</div>
+      <h1>还没有这个页面哦</h1>
+      <p id="path-hint"></p>
+      <div class="actions">
+        <a class="btn-secondary" href="/christmas">3D 圣诞夜</a>
+        <a class="btn-primary" href="/welcome">归途倒计时</a>
+      </div>
+    </main>
+    <script>
+      document.getElementById('path-hint').textContent = '当前路径：' + window.location.pathname;
+    </script>
+  </body>
+</html>

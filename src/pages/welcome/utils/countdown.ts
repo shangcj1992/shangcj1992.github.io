@@ -18,10 +18,14 @@ export const ARRIVAL_DAY_START_MS = new Date('2026-12-29T00:00:00+08:00').getTim
 export const JOURNEY_START_MS = new Date('2026-12-24T00:00:00+08:00').getTime();
 
 export function readStageOverrideFromUrl(): ArrivalStage | undefined {
-  const hash = window.location.hash;
-  const hashQueryIdx = hash.indexOf('?');
-  const hashSearch = hashQueryIdx >= 0 ? hash.slice(hashQueryIdx) : '';
-  const searchStr = hashSearch || window.location.search;
+  let searchStr = window.location.search;
+  if (!searchStr) {
+    const hash = window.location.hash;
+    const hashQueryIdx = hash.indexOf('?');
+    if (hashQueryIdx >= 0) {
+      searchStr = hash.slice(hashQueryIdx);
+    }
+  }
   if (!searchStr) return undefined;
 
   const params = new URLSearchParams(searchStr);

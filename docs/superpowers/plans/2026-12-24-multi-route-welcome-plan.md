@@ -2,9 +2,9 @@
 
 **目标：** 将原 3D 圣诞树抽离为独立页面模块 `src/pages/christmas/`，搭建可扩展的零依赖 Hash 路由底座，并新增接入 7 张实拍照片的「琪琪宝贝 2026-12-29 12:00 归途专列倒计时」浪漫 H5 页面 `src/pages/welcome/`。
 
-**架构方案：** 基于 `window.location.hash` + `React.lazy` 懒加载分包，各页面彻底隔离自身样式、组件与静态资源；通过路由表统一管理路径、页面标题与 `body` 视口类名，使 3D 重交互页面与竖向可滚动 H5 页面互不干扰。
+**架构方案：** 基于 `window.location.pathname` + `React.lazy` 懒加载分包与构建期多目录静态入口生成，各页面彻底隔离自身样式、组件与静态资源；通过路由表统一管理路径、页面标题与 `body` 视口类名，使 3D 重交互页面与竖向可滚动 H5 页面互不干扰，同时保持干净无 `#` 的访问地址。
 
-**技术栈：** React 19、TypeScript 7（启用 `verbatimModuleSyntax`、`erasableSyntaxOnly`）、Vite 8（`base: './'`）、Three.js、`lucide-react`、Web Audio API、原生 CSS3。
+**技术栈：** React 19、TypeScript 7（启用 `verbatimModuleSyntax`、`erasableSyntaxOnly`）、Vite 8（`base: '/'`）、Three.js、`lucide-react`、Web Audio API、原生 CSS3。
 
 **对应设计文档：** [多路由页面拆分与「迎接归来」倒计时 H5 设计文档](../specs/2026-12-24-multi-route-welcome-design.md)
 
@@ -13,17 +13,17 @@
 ## 全局约束
 
 - 严格遵守 `tsconfig.app.json`（禁止 `enum`、禁止未使用变量、类型导入使用 `import type`）与 `.oxlintrc.json`。
-- 兼容 GitHub Pages `base: './'` 静态构建，所有路由通过 Hash 访问（`#/`、`#/christmas`、`#/welcome`），所有本地照片通过 ES `import` 引入。
+- 兼容 GitHub Pages `base: '/'` 静态构建，主访问路径为干净的 `/`、`/christmas`、`/welcome`（通过构建生成独立目录入口，并兼容历史 `#/...` 与大小写容错跳转），所有本地照片通过 ES `import` 引入。
 - 3D 圣诞树页面保持功能、视觉与响应式布局零回归，离开路由时完整执行 `dispose()` 并停止音乐。
 - 欢迎页锁定北京时间 `2026-12-29T12:00:00+08:00` 基准时间，支持 `stage=countdown|today|arrived` 查询参数用于状态预览。
 
 ## 重点审查项
 
 - **时区与三阶段边界计算**：不同系统时区设备下倒计时及 `2026-12-29 00:00 ~ 12:00`、`>= 12:00` 切换与 `?stage=` 预览参数准确不偏移。
-- **人像竖图裁剪与相对路径加载**：7 张照片在手机端拍立得卡片中通过 `objectPosition` 避免切脸，全屏灯箱中完整显示原图，打包后 `dist/assets/` 在 `base: './'` 下正常加载。
-- **路由切换样式隔离与 WebGL 清理**：在 `#/christmas` 与 `#/welcome` 往返切换时，滚动锁定（`body.route-christmas`）随路由清除，WebGL 实例与音频不残留报错。
+- **人像竖图裁剪与相对路径加载**：7 张照片在手机端拍立得卡片中通过 `objectPosition` 避免切脸，全屏灯箱中完整显示原图，打包后 `/assets/` 资源在各路由目录入口下正常加载。
+- **路由切换样式隔离与 WebGL 清理**：在 `/christmas` 与 `/welcome` 往返切换时，滚动锁定（`body.route-christmas`）随路由清除，WebGL 实例与音频不残留报错。
 - **移动端 Web Audio 限制与卸载停止**：仅在用户点击开关时初始化 `AudioContext`，组件卸载时立即清理定时器与音频。
-- **未知路径与带参数 Hash 解析**：如 `#/welcome?stage=arrived` 正确命中 `welcome` 路由并解析参数；如 `#/unknown` 展示兜底提示页并支持一键跳转首页或欢迎页。
+- **未知路径与大小写、参数解析**：如 `/welcome?stage=arrived` 与 `/Welcome?stage=arrived` 均可正确命中 `welcome` 路由并保留参数；如 `/unknown` 展示中文兜底提示页并支持一键跳转首页或欢迎页。
 
 ---
 
@@ -42,20 +42,21 @@
 - [x] **步骤 2：** 将圣诞专属全屏锁屏与控件样式迁入 `src/pages/christmas/christmas.css`，限定在 `body.route-christmas` 下生效
 - [x] **步骤 3：** 清理旧平铺目录与 Vite 初始模板残留文件
 
-### 任务 2：建设轻量 Hash 路由器与全局样式基线
+### 任务 2：建设轻量路径路由器、多页静态入口与全局样式基线
 
 **涉及文件：**
-- 修改：`index.html`、`src/index.css`、`src/App.tsx`
-- 创建：`src/router/routes.ts`、`src/router/HashRouter.tsx`
+- 修改：`index.html`、`src/index.css`、`src/App.tsx`、`vite.config.ts`
+- 创建：`src/router/routes.ts`、`src/router/AppRouter.tsx`、`public/404.html`
 
 **导出接口：**
-- `src/router/routes.ts` 导出 `RouteConfig`、`ROUTES`、`parseHashLocation`、`resolveRoute`、`navigateTo`
-- `src/router/HashRouter.tsx` 导出 `HashRouter`
+- `src/router/routes.ts` 导出 `RouteConfig`、`ROUTES`、`APP_NAVIGATE_EVENT`、`normalizePathname`、`parseCurrentLocation`、`resolveRoute`、`navigateTo`
+- `src/router/AppRouter.tsx` 导出 `AppRouter`
 
 - [x] **步骤 1：** 收敛 `src/index.css` 为干净的基础 reset，修改 `index.html` 默认中性标题
-- [x] **步骤 2：** 编写 `src/router/routes.ts`，通过 `lazy()` 注册 `christmas`（`/`、`/christmas`）与 `welcome`（`/welcome`）
-- [x] **步骤 3：** 编写 `src/router/HashRouter.tsx`，监听 `hashchange`，分离 `#path?query`、同步 `document.title` 与 `body` 类名 `route-<key>`，提供加载态与 404 兜底卡
-- [x] **步骤 4：** 更新 `src/App.tsx` 挂载 `HashRouter`
+- [x] **步骤 2：** 编写 `src/router/routes.ts`，通过 `lazy()` 注册 `christmas`（`/`、`/christmas`）与 `welcome`（`/welcome`），并兼容旧 `#/...` 路径重定向
+- [x] **步骤 3：** 编写 `src/router/AppRouter.tsx`，监听 `popstate`、`hashchange` 与自定义导航事件，同步 `document.title` 与 `body` 类名 `route-<key>`，提供加载态与 404 兜底卡
+- [x] **步骤 4：** 更新 `vite.config.ts`（`base: '/'` 及构建后自动生成 `/christmas/index.html`、`/welcome/index.html`）与 `public/404.html` 大小写纠偏页
+- [x] **步骤 5：** 更新 `src/App.tsx` 挂载 `AppRouter`
 
 ### 任务 3：导入 7 张照片并构建欢迎页数据与时间引擎
 

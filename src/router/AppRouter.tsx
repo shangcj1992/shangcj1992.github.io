@@ -1,5 +1,10 @@
 import { Suspense, useEffect, useState } from 'react';
-import { navigateTo, parseHashLocation, resolveRoute } from './routes';
+import {
+  APP_NAVIGATE_EVENT,
+  navigateTo,
+  parseCurrentLocation,
+  resolveRoute,
+} from './routes';
 
 function RouteFallback() {
   return (
@@ -68,7 +73,7 @@ function NotFoundView({ currentPath }: { currentPath: string }) {
         <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
           <button
             type="button"
-            onClick={() => navigateTo('/')}
+            onClick={() => navigateTo('/christmas')}
             style={{
               padding: '10px 16px',
               borderRadius: '999px',
@@ -103,15 +108,21 @@ function NotFoundView({ currentPath }: { currentPath: string }) {
   );
 }
 
-export function HashRouter() {
-  const [location, setLocation] = useState(() => parseHashLocation(window.location.hash));
+export function AppRouter() {
+  const [location, setLocation] = useState(() => parseCurrentLocation());
 
   useEffect(() => {
     const sync = () => {
-      setLocation(parseHashLocation(window.location.hash));
+      setLocation(parseCurrentLocation());
     };
+    window.addEventListener('popstate', sync);
     window.addEventListener('hashchange', sync);
-    return () => window.removeEventListener('hashchange', sync);
+    window.addEventListener(APP_NAVIGATE_EVENT, sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener(APP_NAVIGATE_EVENT, sync);
+    };
   }, []);
 
   const matched = resolveRoute(location.path);

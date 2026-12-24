@@ -1,6 +1,6 @@
 # 星光礼物盒 · Starlight Moments
 
-基于 **React 19 + TypeScript + Vite 8 + Three.js** 构建的多页面浪漫交互站点，使用零依赖 Hash 路由隔离页面样式与分包资源，适用于 **GitHub Pages** 静态托管部署（[shangcj1992.github.io](https://shangcj1992.github.io/)）。
+基于 **React 19 + TypeScript + Vite 8 + Three.js** 构建的多页面浪漫交互站点，使用零依赖 History 路径路由搭配静态目录入口，消除地址中的 `#` 号并保持各页面样式与分包隔离，适用于 **GitHub Pages** 托管部署（[shangcj1992.github.io](https://shangcj1992.github.io/)）。
 
 ---
 
@@ -8,24 +8,26 @@
 
 | 路由地址 | 页面名称 | 核心特性 |
 | :--- | :--- | :--- |
-| `#/`、`#/christmas` | **星辰圣诞夜 · 3D 粒子奇境** | Three.js 粒子圣诞树、螺旋灯带与彩球、粒子绽放/聚拢切换、3 套极光主题（翡翠极光 / 星云紫夜 / 暖冬金红）、中英双语切换、悬浮回忆相框（支持上传本地照片替换）、4 种礼物盒惊喜、许愿流星弹幕、Web Audio 八音盒音效 |
-| `#/welcome` | **归途专列 · 倒计时 H5** | 以北京时间 `2026-12-29 12:00:00 (UTC+8)` 为基准的归途车票卡与铁轨动态进度条、三阶段倒计时状态机、7 张拍立得相片流（滚动渐入、`localStorage` 点赞收藏、全屏灯箱轮播）、可拆封火漆信笺、抱抱粒子爆发彩蛋、Web Audio 柔音轻音乐 |
+| `/`、`/christmas` | **星辰圣诞夜 · 3D 粒子奇境** | Three.js 粒子圣诞树、螺旋灯带与彩球、粒子绽放/聚拢切换、3 套极光主题（翡翠极光 / 星云紫夜 / 暖冬金红）、中英双语切换、悬浮回忆相框（支持上传本地照片替换）、4 种礼物盒惊喜、许愿流星弹幕、Web Audio 八音盒音效 |
+| `/welcome` | **归途专列 · 倒计时 H5** | 以北京时间 `2026-12-29 12:00:00 (UTC+8)` 为基准的归途车票卡与铁轨动态进度条、三阶段倒计时状态机、7 张拍立得相片流（滚动渐入、`localStorage` 点赞收藏、全屏灯箱轮播）、可拆封火漆信笺、抱抱粒子爆发彩蛋、Web Audio 柔音轻音乐 |
+
+*(支持大小写自动纠偏，例如访问 `/Welcome` 会自动跳转至 `/welcome`；历史 `#/welcome` 链接亦兼容自动替换为无 `#` 路径。)*
 
 ### 欢迎页状态预览参数
 
-`#/welcome` 默认按系统当前时间与 `2026-12-29 12:00:00 (UTC+8)` 实时计算，也可通过 URL 参数直接预览三种阶段样式：
+`/welcome` 默认按系统当前时间与 `2026-12-29 12:00:00 (UTC+8)` 实时计算，也可通过 URL 参数直接预览三种阶段样式：
 
-- `#/welcome?stage=countdown`：正常倒数阶段
-- `#/welcome?stage=today`：抵达当日上午高光阶段（`2026-12-29 00:00 ~ 12:00`）
-- `#/welcome?stage=arrived`：到达基准后正计时纪念阶段（`>= 2026-12-29 12:00`）
+- `/welcome?stage=countdown`：正常倒数阶段
+- `/welcome?stage=today`：抵达当日上午高光阶段（`2026-12-29 00:00 ~ 12:00`）
+- `/welcome?stage=arrived`：到达基准后正计时纪念阶段（`>= 2026-12-29 12:00`）
 
 ---
 
 ## 技术栈
 
 - **前端框架**：React 19.3 + TypeScript ~7.0
-- **构建工具**：Vite 8.4（已配置 `base: './'` 兼容静态相对路径）
-- **3D 渲染**：Three.js 0.187（独立懒加载分包，访问 `#/welcome` 时首屏不加载 3D 资源）
+- **构建工具**：Vite 8.4（`base: '/'`，构建阶段自动生成 `/christmas`、`/welcome` 目录静态入口以直出 HTTP 200）
+- **3D 渲染**：Three.js 0.187（独立懒加载分包，访问 `/welcome` 时首屏不加载 3D 资源）
 - **图标与音频**：Lucide React 1.94 + 原生 Web Audio API（无外部音频依赖）
 - **代码检查**：Oxlint 1.97（规则配置见 [`.oxlintrc.json`](./.oxlintrc.json)）
 
@@ -41,14 +43,17 @@
 │   └── superpowers/
 │       ├── specs/                # 多路由架构与页面设计说明
 │       └── plans/                # 实施记录与验收清单
-├── public/                       # 站点图标等公共静态资源
+├── public/
+│   ├── 404.html                  # 大小写路径自动纠偏与异常路径中文兜底页
+│   ├── favicon.svg
+│   └── icons.svg
 ├── src/
 │   ├── main.tsx                  # 应用入口
-│   ├── App.tsx                   # 根组件，挂载 HashRouter
+│   ├── App.tsx                   # 根组件，挂载 AppRouter
 │   ├── index.css                 # 全局基础样式基线
 │   ├── router/
 │   │   ├── routes.ts             # 路由注册表（路径、别名、页面标题与 React.lazy 懒加载）
-│   │   └── HashRouter.tsx        # Hash 解析、body 路由类名隔离、加载态与 404 兜底页
+│   │   └── AppRouter.tsx         # History 路径解析、body 路由类名隔离、加载态与 404 兜底页
 │   └── pages/
 │       ├── christmas/            # 3D 圣诞夜页面模块
 │       │   ├── index.tsx
@@ -111,7 +116,8 @@ npm run preview
 
 1. 在 `src/pages/<页面名>/` 下创建独立目录，存放页面组件、独立样式文件与静态资源。
 2. 在 [`src/router/routes.ts`](./src/router/routes.ts) 的 `ROUTES` 数组中追加一项懒加载路由配置（包含 `key`、`path`、`title` 与 `lazy()` 导入）。
-3. 如需专属页面级容器样式，可在页面 CSS 中配合 `body.route-<key>` 作用域编写，避免影响其它路由页面。
+3. 在 [`vite.config.ts`](./vite.config.ts) 的 `STATIC_ROUTE_ENTRIES` 中追加对应目录名与页面标题，使 GitHub Pages 直接访问该路径时返回 HTTP 200 与独立网页标题（若需大小写容错可同步写入 [`public/404.html`](./public/404.html)）。
+4. 如需专属页面级容器样式，可在页面 CSS 中配合 `body.route-<key>` 作用域编写，避免影响其它路由页面。
 
 ---
 

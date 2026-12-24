@@ -5,6 +5,7 @@ import { CountdownHero } from './components/CountdownHero';
 import { LoveLetterCard } from './components/LoveLetterCard';
 import { PolaroidGallery } from './components/PolaroidGallery';
 import { WELCOME_CONFIG, WELCOME_MEMORIES } from './data';
+import { APP_NAVIGATE_EVENT } from '../../router/routes';
 import {
   getArrivalSnapshot,
   readStageOverrideFromUrl,
@@ -24,14 +25,18 @@ export function WelcomePage() {
 
   useEffect(() => {
     const timer = window.setInterval(() => setNowMs(Date.now()), 1000);
-    const onHashChange = () => {
+    const syncStage = () => {
       setStageOverride(readStageOverrideFromUrl());
     };
-    window.addEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', syncStage);
+    window.addEventListener('hashchange', syncStage);
+    window.addEventListener(APP_NAVIGATE_EVENT, syncStage);
 
     return () => {
       window.clearInterval(timer);
-      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('popstate', syncStage);
+      window.removeEventListener('hashchange', syncStage);
+      window.removeEventListener(APP_NAVIGATE_EVENT, syncStage);
       warmSynth.stop();
     };
   }, []);
