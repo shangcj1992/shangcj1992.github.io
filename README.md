@@ -1,32 +1,132 @@
-# React + TypeScript + Vite
+# 星光礼物盒 · Starlight Moments
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+基于 **React 19 + TypeScript + Vite 8 + Three.js** 构建的多页面浪漫交互站点，使用零依赖 Hash 路由隔离页面样式与分包资源，适用于 **GitHub Pages** 静态托管部署（[shangcj1992.github.io](https://shangcj1992.github.io/)）。
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 页面与路由一览
 
-## React Compiler
+| 路由地址 | 页面名称 | 核心特性 |
+| :--- | :--- | :--- |
+| `#/`、`#/christmas` | **星辰圣诞夜 · 3D 粒子奇境** | Three.js 粒子圣诞树、螺旋灯带与彩球、粒子绽放/聚拢切换、3 套极光主题（翡翠极光 / 星云紫夜 / 暖冬金红）、中英双语切换、悬浮回忆相框（支持上传本地照片替换）、4 种礼物盒惊喜、许愿流星弹幕、Web Audio 八音盒音效 |
+| `#/welcome` | **归途专列 · 倒计时 H5** | 以北京时间 `2026-12-29 12:00:00 (UTC+8)` 为基准的归途车票卡与铁轨动态进度条、三阶段倒计时状态机、7 张拍立得相片流（滚动渐入、`localStorage` 点赞收藏、全屏灯箱轮播）、可拆封火漆信笺、抱抱粒子爆发彩蛋、Web Audio 柔音轻音乐 |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 欢迎页状态预览参数
 
-## Expanding the Oxlint configuration
+`#/welcome` 默认按系统当前时间与 `2026-12-29 12:00:00 (UTC+8)` 实时计算，也可通过 URL 参数直接预览三种阶段样式：
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+- `#/welcome?stage=countdown`：正常倒数阶段
+- `#/welcome?stage=today`：抵达当日上午高光阶段（`2026-12-29 00:00 ~ 12:00`）
+- `#/welcome?stage=arrived`：到达基准后正计时纪念阶段（`>= 2026-12-29 12:00`）
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+---
+
+## 技术栈
+
+- **前端框架**：React 19.3 + TypeScript ~7.0
+- **构建工具**：Vite 8.4（已配置 `base: './'` 兼容静态相对路径）
+- **3D 渲染**：Three.js 0.187（独立懒加载分包，访问 `#/welcome` 时首屏不加载 3D 资源）
+- **图标与音频**：Lucide React 1.94 + 原生 Web Audio API（无外部音频依赖）
+- **代码检查**：Oxlint 1.97（规则配置见 [`.oxlintrc.json`](./.oxlintrc.json)）
+
+---
+
+## 目录结构
+
+```text
+.
+├── .github/workflows/
+│   └── deploy.yml                # GitHub Actions 自动构建并发布 ./dist 至 GitHub Pages
+├── docs/
+│   └── superpowers/
+│       ├── specs/                # 多路由架构与页面设计说明
+│       └── plans/                # 实施记录与验收清单
+├── public/                       # 站点图标等公共静态资源
+├── src/
+│   ├── main.tsx                  # 应用入口
+│   ├── App.tsx                   # 根组件，挂载 HashRouter
+│   ├── index.css                 # 全局基础样式基线
+│   ├── router/
+│   │   ├── routes.ts             # 路由注册表（路径、别名、页面标题与 React.lazy 懒加载）
+│   │   └── HashRouter.tsx        # Hash 解析、body 路由类名隔离、加载态与 404 兜底页
+│   └── pages/
+│       ├── christmas/            # 3D 圣诞夜页面模块
+│       │   ├── index.tsx
+│       │   ├── christmas.css
+│       │   ├── components/Modals.tsx
+│       │   ├── scene/
+│       │   │   ├── ChristmasScene.ts
+│       │   │   └── shaders.ts
+│       │   ├── types/christmas.ts
+│       │   └── utils/
+│       │       ├── musicBox.ts
+│       │       └── proceduralTextures.ts
+│       └── welcome/              # 归途倒计时 H5 页面模块
+│           ├── index.tsx
+│           ├── welcome.css
+│           ├── data.ts           # 车票文案、信笺内容与拍立得照片数据配置
+│           ├── assets/           # 页面专属照片资源（photo-01 ~ photo-07）
+│           ├── components/
+│           │   ├── AmbientBackdrop.tsx
+│           │   ├── CountdownHero.tsx
+│           │   ├── LoveLetterCard.tsx
+│           │   └── PolaroidGallery.tsx
+│           └── utils/
+│               ├── countdown.ts
+│               └── warmSynth.ts
+├── index.html                    # 单页入口 HTML
+├── package.json                  # 依赖与脚本配置
+├── tsconfig.json                 # TypeScript 根配置
+├── tsconfig.app.json             # 应用 TS 编译选项（启用严格语法与未使用检查）
+├── tsconfig.node.json            # Vite 配置 TS 编译选项
+└── vite.config.ts                # Vite 构建配置
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## 本地开发与校验
+
+需要 **Node.js 22+**（与 CI 工作流一致）：
+
+```bash
+# 安装依赖
+npm ci
+
+# 启动本地开发服务器（默认开启 --host 方便局域网手机真机预览）
+npm run dev
+
+# 执行代码规范检查（Oxlint）
+npm run lint
+
+# 类型检查并打包生产产物到 dist/
+npm run build
+
+# 本地预览生产构建结果
+npm run preview
+```
+
+---
+
+## 新增页面指南
+
+1. 在 `src/pages/<页面名>/` 下创建独立目录，存放页面组件、独立样式文件与静态资源。
+2. 在 [`src/router/routes.ts`](./src/router/routes.ts) 的 `ROUTES` 数组中追加一项懒加载路由配置（包含 `key`、`path`、`title` 与 `lazy()` 导入）。
+3. 如需专属页面级容器样式，可在页面 CSS 中配合 `body.route-<key>` 作用域编写，避免影响其它路由页面。
+
+---
+
+## GitHub Pages 部署说明
+
+仓库已配置 [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)，当代码推送至 `master` 或 `main` 分支时会自动执行：
+
+1. 使用 Node.js 22 运行 `npm ci` 与 `npm run build` 生成 `./dist`。
+2. 上传构建产物并自动部署到 GitHub Pages。
+
+> 请确保仓库 **Settings → Pages → Build and deployment → Source** 已设为 **GitHub Actions**，否则站点不会读取工作流构建出的 `./dist` 产物。
+
+---
+
+## 相关文档
+
+- [多路由页面拆分与「迎接归来」倒计时 H5 设计文档](./docs/superpowers/specs/2026-12-24-multi-route-welcome-design.md)
+- [多路由拆分与「琪琪宝贝归途倒计时」H5 实施记录](./docs/superpowers/plans/2026-12-24-multi-route-welcome-plan.md)
