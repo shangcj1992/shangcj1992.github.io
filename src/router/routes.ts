@@ -24,12 +24,6 @@ export const ROUTES: RouteConfig[] = [
     component: lazy(() => import('../pages/christmas')),
   },
   {
-    key: 'welcome',
-    path: '/welcome',
-    title: '归途专列 · 等琪琪宝贝回家',
-    component: lazy(() => import('../pages/welcome')),
-  },
-  {
     key: 'eat',
     path: '/eat',
     title: '今天吃什么 · 美食盲盒',
