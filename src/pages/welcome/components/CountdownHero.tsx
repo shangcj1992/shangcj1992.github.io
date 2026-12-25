@@ -1,5 +1,5 @@
 import { ChevronDown, Sparkles, TrainFront } from 'lucide-react';
-import { WELCOME_CONFIG } from '../data';
+import { WELCOME_CONFIG, WELCOME_MEMORIES } from '../data';
 import type { ArrivalSnapshot } from '../utils/countdown';
 
 interface CountdownHeroProps {
@@ -110,7 +110,7 @@ export function CountdownHero({ snapshot }: CountdownHeroProps) {
         e.preventDefault();
         document.getElementById('memories-gallery')?.scrollIntoView({ behavior: 'smooth' });
       }}>
-        <span>下滑翻看为琪琪宝贝存下的 7 个瞬间</span>
+        <span>下滑翻看为琪琪宝贝存下的 {WELCOME_MEMORIES.length} 个瞬间</span>
         <ChevronDown size={16} />
       </a>
     </section>

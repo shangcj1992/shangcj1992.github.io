@@ -7,6 +7,11 @@ interface PolaroidGalleryProps {
 }
 
 const LIKES_STORAGE_KEY = 'qiqi-welcome-likes-v1';
+const CN_NUMS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+
+function formatChineseCount(count: number): string {
+  return CN_NUMS[count] ?? String(count);
+}
 
 function loadSavedLikes(): string[] {
   try {
@@ -134,7 +139,7 @@ export function PolaroidGallery({ memories }: PolaroidGalleryProps) {
     <section id="memories-gallery" className="wc-gallery-section">
       <div className="wc-section-head">
         <span className="wc-section-eyebrow">POLAROID MEMORIES</span>
-        <h2>想见你的七个定格</h2>
+        <h2>想见你的{formatChineseCount(memories.length)}个定格</h2>
         <p>轻触照片可放大看高清大图，点亮右下角小红心收藏心动瞬间</p>
       </div>
 
